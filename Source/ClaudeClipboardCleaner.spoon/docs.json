@@ -1,0 +1,228 @@
+[
+  {
+    "Command": [],
+    "Constant": [],
+    "Constructor": [],
+    "Deprecated": [],
+    "Field": [],
+    "Function": [],
+    "Method": [
+      {
+        "def": "ClaudeClipboardCleaner:clean(text)",
+        "desc": "Pure function: cleans text by joining spurious newlines.",
+        "doc": "Pure function: cleans text by joining spurious newlines.\nReturns cleaned string. No side effects.\n\nParameters:\n * text - The string to clean\n\nReturns:\n * The cleaned string",
+        "examples": [],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "186",
+        "name": "clean",
+        "notes": [],
+        "parameters": [
+          " * text - The string to clean"
+        ],
+        "returns": [
+          " * The cleaned string"
+        ],
+        "signature": "ClaudeClipboardCleaner:clean(text)",
+        "stripped_doc": "Returns cleaned string. No side effects.",
+        "type": "Method"
+      },
+      {
+        "def": "ClaudeClipboardCleaner:cleanClipboard()",
+        "desc": "Read clipboard, clean it, write it back, show alert.",
+        "doc": "Read clipboard, clean it, write it back, show alert.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "195",
+        "name": "cleanClipboard",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "ClaudeClipboardCleaner:cleanClipboard()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "ClaudeClipboardCleaner:bindHotkeys(mapping)",
+        "desc": "Bind hotkeys per standard Spoon convention.",
+        "doc": "Bind hotkeys per standard Spoon convention.\nExample: `spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })`\n\nParameters:\n * mapping - A table with key \"clean\" mapping to a hotkey spec\n\nReturns:\n * The ClaudeClipboardCleaner object",
+        "examples": [
+          "spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })"
+        ],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "219",
+        "name": "bindHotkeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - A table with key \"clean\" mapping to a hotkey spec"
+        ],
+        "returns": [
+          " * The ClaudeClipboardCleaner object"
+        ],
+        "signature": "ClaudeClipboardCleaner:bindHotkeys(mapping)",
+        "stripped_doc": "Example: `spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })`",
+        "type": "Method"
+      }
+    ],
+    "Variable": [
+      {
+        "def": "ClaudeClipboardCleaner.preset",
+        "desc": "Active rule preset. \"claudeCode\" (default) or \"general\".",
+        "doc": "Active rule preset. \"claudeCode\" (default) or \"general\".",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "18",
+        "name": "preset",
+        "signature": "ClaudeClipboardCleaner.preset",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.debug",
+        "desc": "When true, write dirty/cleaned text to debugPath. Default false.",
+        "doc": "When true, write dirty/cleaned text to debugPath. Default false.",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "23",
+        "name": "debug",
+        "signature": "ClaudeClipboardCleaner.debug",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.debugPath",
+        "desc": "Directory for debug output. Default \"~/clipboard_debug\".",
+        "doc": "Directory for debug output. Default \"~/clipboard_debug\".",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "28",
+        "name": "debugPath",
+        "signature": "ClaudeClipboardCleaner.debugPath",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.extraRules",
+        "desc": "Additional rules appended after preset rules. Default {}.",
+        "doc": "Additional rules appended after preset rules. Default {}.",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "33",
+        "name": "extraRules",
+        "signature": "ClaudeClipboardCleaner.extraRules",
+        "stripped_doc": "",
+        "type": "Variable"
+      }
+    ],
+    "desc": "Fix terminal copy/paste line breaks — strips soft-wrap newlines while preserving markdown structure.",
+    "doc": "Fix terminal copy/paste line breaks — strips soft-wrap newlines while preserving markdown structure.\n\nWhen iTerm2 (or any terminal) soft-wraps long lines, copying inserts hard newlines at wrap boundaries. This Spoon cleans clipboard text by joining those spurious newlines while preserving intentional structure (lists, paragraphs, code blocks, Claude Code tool output, etc.).\n\nFeatures:\n * Three-stage pipeline: strip box-drawing chrome → annotate regions → rule-based join\n * Presets for general markdown and Claude Code output\n * Custom rule support\n * Debug mode for inspecting before/after\n\nDownload: [https://github.com/Hammerspoon/Spoons/raw/master/Spoons/ClaudeClipboardCleaner.spoon.zip](https://github.com/Hammerspoon/Spoons/raw/master/Spoons/ClaudeClipboardCleaner.spoon.zip)",
+    "items": [
+      {
+        "def": "ClaudeClipboardCleaner.preset",
+        "desc": "Active rule preset. \"claudeCode\" (default) or \"general\".",
+        "doc": "Active rule preset. \"claudeCode\" (default) or \"general\".",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "18",
+        "name": "preset",
+        "signature": "ClaudeClipboardCleaner.preset",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.debug",
+        "desc": "When true, write dirty/cleaned text to debugPath. Default false.",
+        "doc": "When true, write dirty/cleaned text to debugPath. Default false.",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "23",
+        "name": "debug",
+        "signature": "ClaudeClipboardCleaner.debug",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.debugPath",
+        "desc": "Directory for debug output. Default \"~/clipboard_debug\".",
+        "doc": "Directory for debug output. Default \"~/clipboard_debug\".",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "28",
+        "name": "debugPath",
+        "signature": "ClaudeClipboardCleaner.debugPath",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner.extraRules",
+        "desc": "Additional rules appended after preset rules. Default {}.",
+        "doc": "Additional rules appended after preset rules. Default {}.",
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "33",
+        "name": "extraRules",
+        "signature": "ClaudeClipboardCleaner.extraRules",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ClaudeClipboardCleaner:clean(text)",
+        "desc": "Pure function: cleans text by joining spurious newlines.",
+        "doc": "Pure function: cleans text by joining spurious newlines.\nReturns cleaned string. No side effects.\n\nParameters:\n * text - The string to clean\n\nReturns:\n * The cleaned string",
+        "examples": [],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "186",
+        "name": "clean",
+        "notes": [],
+        "parameters": [
+          " * text - The string to clean"
+        ],
+        "returns": [
+          " * The cleaned string"
+        ],
+        "signature": "ClaudeClipboardCleaner:clean(text)",
+        "stripped_doc": "Returns cleaned string. No side effects.",
+        "type": "Method"
+      },
+      {
+        "def": "ClaudeClipboardCleaner:cleanClipboard()",
+        "desc": "Read clipboard, clean it, write it back, show alert.",
+        "doc": "Read clipboard, clean it, write it back, show alert.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "195",
+        "name": "cleanClipboard",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "ClaudeClipboardCleaner:cleanClipboard()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "ClaudeClipboardCleaner:bindHotkeys(mapping)",
+        "desc": "Bind hotkeys per standard Spoon convention.",
+        "doc": "Bind hotkeys per standard Spoon convention.\nExample: `spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })`\n\nParameters:\n * mapping - A table with key \"clean\" mapping to a hotkey spec\n\nReturns:\n * The ClaudeClipboardCleaner object",
+        "examples": [
+          "spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })"
+        ],
+        "file": "Source/ClaudeClipboardCleaner.spoon//init.lua",
+        "lineno": "219",
+        "name": "bindHotkeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - A table with key \"clean\" mapping to a hotkey spec"
+        ],
+        "returns": [
+          " * The ClaudeClipboardCleaner object"
+        ],
+        "signature": "ClaudeClipboardCleaner:bindHotkeys(mapping)",
+        "stripped_doc": "Example: `spoon.ClaudeClipboardCleaner:bindHotkeys({ clean = {{\"cmd\", \"alt\"}, \"v\"} })`",
+        "type": "Method"
+      }
+    ],
+    "name": "ClaudeClipboardCleaner",
+    "stripped_doc": "When iTerm2 (or any terminal) soft-wraps long lines, copying inserts hard newlines at wrap boundaries. This Spoon cleans clipboard text by joining those spurious newlines while preserving intentional structure (lists, paragraphs, code blocks, Claude Code tool output, etc.).\n\nFeatures:\n * Three-stage pipeline: strip box-drawing chrome → annotate regions → rule-based join\n * Presets for general markdown and Claude Code output\n * Custom rule support\n * Debug mode for inspecting before/after\n\nDownload: [https://github.com/Hammerspoon/Spoons/raw/master/Spoons/ClaudeClipboardCleaner.spoon.zip](https://github.com/Hammerspoon/Spoons/raw/master/Spoons/ClaudeClipboardCleaner.spoon.zip)",
+    "submodules": [],
+    "type": "Module"
+  }
+]
